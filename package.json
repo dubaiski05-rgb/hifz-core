@@ -1,0 +1,56 @@
+{
+  "name": "@dubaiski05-rgb/hifz-core",
+  "version": "0.1.0",
+  "description": "Offline Quran memorization plans, repetition progress and playback decisions for TypeScript and JavaScript.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "docs",
+    "examples/session.mjs",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dubaiski05-rgb/hifz-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dubaiski05-rgb/hifz-core/issues"
+  },
+  "homepage": "https://github.com/dubaiski05-rgb/hifz-core#readme",
+  "keywords": [
+    "quran",
+    "hifz",
+    "memorization",
+    "repetition",
+    "typescript",
+    "offline"
+  ],
+  "scripts": {
+    "check:ranges": "npm run build && node scripts/check-ranges.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "example": "npm run build && node examples/session.mjs",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "check": "npm run typecheck && npm test && node examples/session.mjs && node scripts/check-package.mjs",
+    "prepack": "npm run build",
+    "demo:build": "npm run build && node scripts/demo.mjs --standalone"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

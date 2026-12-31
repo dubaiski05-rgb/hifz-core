@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Repetition planner · Hifz Core</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd"
+            d="M18 0 23 5H31V13L36 18 31 23V31H23L18 36 13 31H5V23L0 18 5 13V5H13Z
+               M18 6Q19 17 30 18Q19 19 18 30Q17 19 6 18Q17 17 18 6Z"/>
+        </svg>
+        Hifz Core
+      </div>
+      <button type="button" id="reset">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/>
+        </svg>
+        Reset example
+      </button>
+    </header>
+
+    <main>
+      <h1>Repetition planner</h1>
+      <p class="intro">Choose a range of ayahs and explore the order of each repetition.</p>
+      <noscript>Enable JavaScript to try the planner.</noscript>
+      <p role="alert" id="error" hidden></p>
+
+      <div class="workspace">
+        <form id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Session settings</h2>
+          <label for="surah">Surah</label>
+          <select id="surah" name="surah" required></select>
+          <div class="range-fields">
+            <label>From ayah
+              <input id="fromAyah" name="fromAyah" type="number" inputmode="numeric" min="1" value="1" required>
+            </label>
+            <label>To ayah
+              <input id="toAyah" name="toAyah" type="number" inputmode="numeric" min="1" value="3" required>
+            </label>
+          </div>
+
+          <div class="repeat-row">
+            <label for="repeatEachAyah">Repeat each ayah</label>
+            <div class="counter">
+              <button type="button" data-delta="-1" aria-label="Decrease ayah repetitions">−</button>
+              <input id="repeatEachAyah" name="repeatEachAyah" type="number" inputmode="numeric" min="1" max="20" value="2" required>
+              <button type="button" data-delta="1" aria-label="Increase ayah repetitions">+</button>
+            </div>
+          </div>
+          <div class="repeat-row">
+            <label for="repeatRange">Repeat range</label>
+            <div class="counter">
+              <button type="button" data-delta="-1" aria-label="Decrease range repetitions">−</button>
+              <input id="repeatRange" name="repeatRange" type="number" inputmode="numeric" min="1" max="20" value="2" required>
+              <button type="button" data-delta="1" aria-label="Increase range repetitions">+</button>
+            </div>
+          </div>
+          <button type="submit" class="primary" id="create">
+            Create plan
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+
+        <section id="preview" aria-label="Session preview" tabindex="-1">
+          <div class="readout">
+            <svg class="rosette" viewBox="-110 -110 220 220" aria-hidden="true">
+              <defs>
+                <path id="petal" d="M0-104 18-68 0-23-18-68ZM0-23 39-66 44-44 66-39 23 0 0-23Z"/>
+                <g id="quarter">
+                  <use href="#petal"/>
+                  <use href="#petal" transform="rotate(45)"/>
+                </g>
+              </defs>
+              <circle r="98"/>
+              <circle r="94"/>
+              <use href="#quarter"/>
+              <use href="#quarter" transform="rotate(90)"/>
+              <use href="#quarter" transform="rotate(180)"/>
+              <use href="#quarter" transform="rotate(270)"/>
+              <rect x="-16" y="-16" width="32" height="32"/>
+              <circle r="10"/>
+            </svg>
+            <div class="stats" aria-live="polite" aria-atomic="true">
+              <div>Current ayah<strong id="ayah"></strong></div>
+              <div>Repeat<strong id="repeat"></strong></div>
+              <div>Pass<strong id="pass"></strong></div>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="summary">
+              <label for="step">Step <span id="position"></span></label>
+              <span id="selection"></span>
+            </div>
+            <input id="step" type="range" min="1" value="1">
+            <div id="sequence" aria-label="Repetition order" role="group"></div>
+            <div class="actions">
+              <button id="previous" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+                Previous
+              </button>
+              <button id="next" type="button" class="primary">
+                <span>Next step</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>Hifz Core runs locally in your browser. This demo uses ayah numbers only.</footer>
+  </body>
+</html>

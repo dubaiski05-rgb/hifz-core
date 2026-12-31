@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0 — Unreleased
+
+- Plan a single ayah, a range, or a full surah with up to 20 repeats per ayah and 20 passes.
+- Read a step by index or iterate through a plan without allocating the complete sequence.
+- Restore progress from plain configuration and a zero-based cursor.
+- Distinguish stale callbacks, incorrect keys, advancement and completion.
+- Explore the order of repetitions in a standalone browser demo.
