@@ -4,7 +4,7 @@ Plan Quran memorization sessions in TypeScript or JavaScript. Repeat each ayah a
 
 **Runs offline · No runtime dependencies · ES modules · TypeScript declarations**
 
-[Русское руководство](docs/ru.md) · [Player integration](docs/playback.md) · [Working example](examples/session.mjs)
+[Download the offline demo](https://github.com/dubaiski05-rgb/hifz-core/releases/download/v0.1.0/hifz-core.html) · [Русское руководство](docs/ru.md) · [Player integration](docs/playback.md) · [Working example](examples/session.mjs)
 
 ## How repetition works
 
@@ -54,7 +54,7 @@ Open the loopback address printed by the demo. To get one file that also works o
 
 ## Use the library in another project
 
-Build an archive from this checkout with `npm pack` after installing the development tools with `npm ci`. Copy the resulting archive into your app and run the following command from that app.
+Download the [package archive for version 0.1.0](https://github.com/dubaiski05-rgb/hifz-core/releases/download/v0.1.0/dubaiski05-rgb-hifz-core-0.1.0.tgz) or build it from this checkout with `npm ci` followed by `npm pack`. Copy the archive into your app and run the following command from that app.
 
 ```sh
 npm install ./dubaiski05-rgb-hifz-core-0.1.0.tgz
