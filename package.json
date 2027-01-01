@@ -51,6 +51,6 @@
     "demo:build": "npm run build && node scripts/demo.mjs --standalone"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   }
 }
